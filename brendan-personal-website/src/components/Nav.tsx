@@ -1,6 +1,6 @@
 import { NavLink } from "react-router-dom";
 
-const LINKS = [
+const LINKS: [label: string, to: string][] = [
   ["home", "/"],
   ["projects", "/projects"],
   ["photos", "/photos"],

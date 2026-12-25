@@ -5,7 +5,7 @@ const Campfire3D = lazy(() => import("../component_models/Campfire3D"));
 const reducedMotionQuery = window.matchMedia(
   "(prefers-reduced-motion: reduce)",
 );
-const subscribeReducedMotion = (callback) => {
+const subscribeReducedMotion = (callback: () => void) => {
   reducedMotionQuery.addEventListener("change", callback);
   return () => reducedMotionQuery.removeEventListener("change", callback);
 };
@@ -15,11 +15,15 @@ const useReducedMotion = () =>
     () => reducedMotionQuery.matches,
   );
 
-export default function CampfireOverlay({ onClose }) {
+interface Props {
+  onClose: () => void;
+}
+
+export default function CampfireOverlay({ onClose }: Props) {
   const reduced = useReducedMotion();
 
   useEffect(() => {
-    const onKey = (event) => {
+    const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
     };
     window.addEventListener("keydown", onKey);

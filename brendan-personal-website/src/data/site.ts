@@ -1,4 +1,17 @@
-export const SITE = {
+export interface Site {
+  name: string;
+  tagline: string;
+  email: string;
+  github: string;
+  githubUser: string;
+  linkedin: string;
+  x: string;
+  location: string;
+  ciscoIqArticle: string;
+  onesecondswe: string;
+}
+
+export const SITE: Site = {
   name: "Brendan Potter",
   tagline: "AI full-stack engineer at Cisco.",
   email: "brendanpotter00@gmail.com",

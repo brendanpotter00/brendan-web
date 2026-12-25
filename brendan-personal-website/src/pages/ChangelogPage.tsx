@@ -20,7 +20,7 @@ const MONTHS = [
   "Dec",
 ];
 
-function formatDate(iso) {
+function formatDate(iso: string) {
   const [, month, day] = iso.split("-");
   return `${MONTHS[Number(month) - 1]} ${Number(day)}`;
 }
@@ -30,7 +30,7 @@ export default function ChangelogPage() {
   const query = searchParams.get("q") ?? "";
   const tag = searchParams.get("tag") ?? "all";
   const [limit, setLimit] = useState(BATCH);
-  const sentinelRef = useRef(null);
+  const sentinelRef = useRef<HTMLDivElement>(null);
 
   const sorted = useMemo(
     () => [...ENTRIES].sort((a, b) => (a.date < b.date ? 1 : -1)),
@@ -43,7 +43,7 @@ export default function ChangelogPage() {
       for (const t of entry.tags) {
         if (!TAG_IDS.has(t)) {
           console.warn(
-            `changelog: unknown tag "${t}" on entry ${entry.date} (add it to src/data/tags.js)`,
+            `changelog: unknown tag "${t}" on entry ${entry.date} (add it to src/data/tags.ts)`,
           );
         }
       }
@@ -53,7 +53,7 @@ export default function ChangelogPage() {
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return sorted.filter((entry) => {
-      if (tag !== "all" && !entry.tags.includes(tag)) return false;
+      if (tag !== "all" && !entry.tags.some((t) => t === tag)) return false;
       if (!needle) return true;
       return [entry.title ?? "", entry.text, entry.tags.join(" ")]
         .join(" ")
@@ -85,7 +85,7 @@ export default function ChangelogPage() {
     return () => io.disconnect();
   }, [exhausted, filtered.length]);
 
-  const setParam = (key, value, defaultValue) => {
+  const setParam = (key: string, value: string, defaultValue: string) => {
     const next = new URLSearchParams(searchParams);
     if (!value || value === defaultValue) next.delete(key);
     else next.set(key, value);

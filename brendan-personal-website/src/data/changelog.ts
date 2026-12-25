@@ -3,9 +3,19 @@
 //   date  "YYYY-MM-DD" (required)
 //   text  one or two sentences, no em dashes (required)
 //   title short bold lead-in (optional)
-//   tags  array of ids from tags.js (required, at least one)
+//   tags  array of ids from tags.ts (required, at least one)
 //   link  { href, label } (optional)
-export const ENTRIES = [
+import type { TagId } from "./tags";
+
+export interface ChangelogEntry {
+  date: string;
+  text: string;
+  title?: string;
+  tags: TagId[];
+  link?: { href: string; label: string };
+}
+
+export const ENTRIES: ChangelogEntry[] = [
   {
     date: "2026-06-14",
     title: "Language detection",

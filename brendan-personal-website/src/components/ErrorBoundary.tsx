@@ -1,7 +1,16 @@
-import { Component } from "react";
+import { Component, type ReactNode } from "react";
 
-export default class ErrorBoundary extends Component {
-  constructor(props) {
+interface Props {
+  fallback?: ReactNode;
+  children: ReactNode;
+}
+
+interface State {
+  failed: boolean;
+}
+
+export default class ErrorBoundary extends Component<Props, State> {
+  constructor(props: Props) {
     super(props);
     this.state = { failed: false };
   }

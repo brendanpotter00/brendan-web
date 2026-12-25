@@ -1,10 +1,15 @@
 import { Suspense, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
+import type { PointLight } from "three";
 import CampingModel from "../threejs_models/CampingModel";
 
-function CampfireLight({ flicker }) {
-  const light = useRef();
+// Not a real HemisphereLight property (three calls it `color`), so this has no
+// effect and the sky light stays white. Spread to keep it as it was.
+const inertSkyColor = { skyColor: 0xeeeeff };
+
+function CampfireLight({ flicker }: { flicker: boolean }) {
+  const light = useRef<PointLight>(null);
 
   useFrame(() => {
     if (!light.current || !flicker) return;
@@ -35,7 +40,7 @@ export default function Campfire3D({ flicker = true }) {
       <Suspense fallback={null}>
         <ambientLight intensity={0.3} />
         <hemisphereLight
-          skyColor={0xeeeeff}
+          {...inertSkyColor}
           groundColor={0x222222}
           intensity={0.2}
         />

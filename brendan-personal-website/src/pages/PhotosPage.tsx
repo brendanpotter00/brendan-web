@@ -4,17 +4,14 @@ import Reveal from "../components/Reveal";
 // Every image dropped in src/photos/ appears here automatically.
 // Filename convention: YYYY-MM-DD-short-caption.jpg → sorted newest first,
 // caption rendered from the rest of the name.
-const modules = import.meta.glob(
+const modules = import.meta.glob<string>(
   "../photos/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}",
   { eager: true, query: "?url", import: "default" },
 );
 
 const PHOTOS = Object.entries(modules)
   .map(([path, url]) => {
-    const stem = path
-      .split("/")
-      .pop()
-      .replace(/\.[^.]+$/, "");
+    const stem = (path.split("/").pop() ?? path).replace(/\.[^.]+$/, "");
     const match = stem.match(/^(\d{4}-\d{2}-\d{2})-?(.*)$/);
     return {
       url,
@@ -24,7 +21,13 @@ const PHOTOS = Object.entries(modules)
   })
   .sort((a, b) => (a.date < b.date ? 1 : -1));
 
-function Photo({ photo, index }) {
+interface PhotoInfo {
+  url: string;
+  date: string;
+  caption: string;
+}
+
+function Photo({ photo, index }: { photo: PhotoInfo; index: number }) {
   const [loaded, setLoaded] = useState(false);
   return (
     <Reveal className="photo-item" index={Math.min(index, 4)}>
