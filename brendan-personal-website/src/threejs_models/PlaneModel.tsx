@@ -1,11 +1,12 @@
 import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { Center, useGLTF } from "@react-three/drei";
+import type { Group } from "three";
 
 const MODEL_URL = "/assets/low_poly_plane/scene.gltf";
 
 export default function PlaneModel({ bob = true }) {
-  const group = useRef();
+  const group = useRef<Group>(null);
   const { scene } = useGLTF(MODEL_URL);
 
   useFrame(({ clock }) => {

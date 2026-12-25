@@ -1,10 +1,11 @@
-// src/threejs_models/CampingModel.jsx
+// src/threejs_models/CampingModel.tsx
 import { useRef, useEffect, useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
 import { useGLTF } from "@react-three/drei";
+import { Mesh, type Group, type Material } from "three";
 
 export default function CampingModel({ wireframe = false }) {
-  const campingRef = useRef();
+  const campingRef = useRef<Group>(null);
   const { scene } = useGLTF("/assets/low_poly_forest_campfire/scene.gltf");
 
   // Clone the scene once
@@ -13,9 +14,12 @@ export default function CampingModel({ wireframe = false }) {
   // Wireframe toggling
   useEffect(() => {
     clonedScene.traverse((child) => {
-      if (child.isMesh && child.material) {
-        child.material = child.material.clone();
-        child.material.wireframe = wireframe;
+      if (!(child instanceof Mesh) || !child.material) return;
+      const material: Material | Material[] = child.material;
+      if (!Array.isArray(material) && "wireframe" in material) {
+        const copy = material.clone();
+        copy.wireframe = wireframe;
+        child.material = copy;
       }
     });
   }, [clonedScene, wireframe]);

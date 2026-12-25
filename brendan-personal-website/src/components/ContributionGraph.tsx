@@ -10,7 +10,7 @@ const fallback = (
 );
 
 export default function ContributionGraph() {
-  const boxRef = useRef(null);
+  const boxRef = useRef<HTMLDivElement>(null);
 
   // The calendar renders oldest-to-newest, so when it overflows it opens
   // scrolled to the earliest months. Once the (async) data lands, jump the

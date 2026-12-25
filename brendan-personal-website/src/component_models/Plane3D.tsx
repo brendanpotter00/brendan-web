@@ -6,7 +6,7 @@ import PlaneModel from "../threejs_models/PlaneModel";
 const reducedMotionQuery = window.matchMedia(
   "(prefers-reduced-motion: reduce)",
 );
-const subscribeReducedMotion = (callback) => {
+const subscribeReducedMotion = (callback: () => void) => {
   reducedMotionQuery.addEventListener("change", callback);
   return () => reducedMotionQuery.removeEventListener("change", callback);
 };

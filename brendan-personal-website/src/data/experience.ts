@@ -2,7 +2,16 @@
 // years: short display string; text: keep to one sentence, no em dashes.
 // A company with multiple roles uses `roles`: the company renders as a
 // header line with each role's years + text beneath it.
-export const EXPERIENCE = [
+export interface Role {
+  years: string;
+  text: string;
+}
+
+export type Job =
+  | (Role & { company: string; roles?: never })
+  | { company: string; roles: Role[]; years?: never; text?: never };
+
+export const EXPERIENCE: Job[] = [
   {
     years: "2026–",
     company: "Cisco",

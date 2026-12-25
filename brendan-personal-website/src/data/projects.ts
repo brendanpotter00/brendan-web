@@ -1,6 +1,12 @@
 // Adding a project = one object here (newest first).
 // links: { label: url } pairs rendered in order.
-export const PROJECTS = [
+export interface Project {
+  name: string;
+  description: string;
+  links: Record<string, string>;
+}
+
+export const PROJECTS: Project[] = [
   {
     name: "onesecondswe.dev",
     description:
